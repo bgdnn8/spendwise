@@ -1,0 +1,24 @@
+# SW-14: CI-конвеєр для Flutter-застосунку SpendWise
+name: Flutter CI
+
+on:
+  pull_request:
+    branches: [ main ]
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Install dependencies
+        run: flutter pub get
+      - name: Static analysis (errors and warnings are fatal)
+        run: flutter analyze --no-fatal-infos
+      - name: Unit tests
+        run: flutter test
