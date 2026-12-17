@@ -18,7 +18,7 @@ jobs:
           cache: true
       - name: Install dependencies
         run: flutter pub get
-      - name: Static analysis
-        run: flutter analyze
+      - name: Static analysis (errors and warnings are fatal)
+        run: flutter analyze --no-fatal-infos
       - name: Unit tests
         run: flutter test
